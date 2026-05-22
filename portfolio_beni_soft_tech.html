@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhamad Beni Perdiansyah — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --rose:#E8C5B0;--rose-dark:#7A4A30;--rose-light:#FAF0E8;
+    --sage:#B8C9B0;--sage-dark:#3A5C34;--sage-light:#EBF2E9;
+    --lav:#C5C0D8;--lav-dark:#3E3870;--lav-light:#EEECF7;
+    --bg:#F5F0EB;--white:#FFFDF9;--text:#2D2926;--muted:#7A6E68;
+    --r16:16px;--r24:24px;--r32:32px;--r48:48px;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(245,240,235,0.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,185,175,0.3)}
+  .nav-logo{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.2rem;color:var(--text)}
+  .nav-logo span{color:var(--sage-dark)}
+  .nav-links{display:flex;gap:1.5rem}
+  .nav-links a{font-size:0.875rem;font-weight:600;color:var(--muted);text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.45}
+  .blob1{width:400px;height:400px;background:var(--rose);top:-80px;left:-100px;animation:floatBlob 8s ease-in-out infinite}
+  .blob2{width:350px;height:350px;background:var(--lav);bottom:-60px;right:-80px;animation:floatBlob 10s ease-in-out infinite reverse}
+  .blob3{width:250px;height:250px;background:var(--sage);top:40%;left:60%;animation:floatBlob 12s ease-in-out infinite 2s}
+  @keyframes floatBlob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-20px) scale(1.05)}}
+
+  .floating-emoji{position:absolute;font-size:1.8rem;animation:floatEmoji linear infinite;opacity:0.6;user-select:none;pointer-events:none}
+  @keyframes floatEmoji{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:0.6}90%{opacity:0.6}100%{transform:translateY(-100vh) rotate(360deg);opacity:0}}
+
+  .hero-content{position:relative;z-index:1;max-width:700px}
+  .hero-tag{display:inline-block;background:var(--sage-light);color:var(--sage-dark);padding:6px 16px;border-radius:var(--r48);font-size:0.8rem;font-weight:700;font-family:'Nunito',sans-serif;margin-bottom:1.5rem;border:1.5px solid var(--sage)}
+  .hero-name{font-family:'Nunito',sans-serif;font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.1;margin-bottom:1rem;letter-spacing:-1px}
+  .hero-name .highlight{position:relative;color:var(--sage-dark)}
+  .hero-name .highlight::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:4px;background:var(--sage);border-radius:4px;animation:underlineGrow .8s cubic-bezier(.34,1.56,.64,1) .5s both}
+  @keyframes underlineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .hero-sub{font-size:1.05rem;color:var(--muted);line-height:1.7;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--text);color:var(--white);padding:14px 28px;border-radius:var(--r48);font-weight:700;font-family:'Nunito',sans-serif;font-size:0.95rem;text-decoration:none;border:none;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;display:inline-block}
+  .btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 30px rgba(45,41,38,0.2)}
+  .btn-secondary{background:var(--white);color:var(--text);padding:14px 28px;border-radius:var(--r48);font-weight:700;font-family:'Nunito',sans-serif;font-size:0.95rem;text-decoration:none;border:2px solid var(--rose);cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s;display:inline-block}
+  .btn-secondary:hover{transform:translateY(-3px) scale(1.03);background:var(--rose-light)}
+
+  /* WAVE */
+  .wave{display:block;width:100%;overflow:hidden;line-height:0}
+  .wave svg{display:block}
+
+  /* SECTIONS */
+  section{padding:5rem 2rem}
+  .container{max-width:1000px;margin:0 auto}
+  .section-label{font-family:'Nunito',sans-serif;font-weight:900;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+  .section-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.2;margin-bottom:1rem}
+
+  /* ABOUT */
+  #about{background:var(--rose-light)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;align-items:center;margin-top:3rem}
+  @media(max-width:700px){.about-grid{grid-template-columns:1fr}}
+  .avatar-wrap{position:relative;display:flex;justify-content:center}
+  .avatar-circle{width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--lav));display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;border:4px solid var(--white);box-shadow:0 16px 40px rgba(232,197,176,0.5)}
+  .avatar-badge{position:absolute;bottom:10px;right:0;background:var(--white);border-radius:var(--r16);padding:8px 14px;font-size:0.75rem;font-weight:700;color:var(--text);box-shadow:0 4px 16px rgba(0,0,0,0.1);white-space:nowrap}
+  .about-text h2{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.8rem;margin-bottom:1rem}
+  .about-text p{color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-size:0.95rem}
+  .fun-facts{display:flex;flex-wrap:wrap;gap:0.6rem}
+  .fact-badge{background:var(--white);color:var(--text);padding:8px 14px;border-radius:var(--r48);font-size:0.8rem;font-weight:600;font-family:'Nunito',sans-serif;border:1.5px solid var(--rose);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+  .fact-badge:hover{transform:scale(1.08) rotate(-1deg)}
+
+  /* SKILLS */
+  #skills{background:var(--sage-light)}
+  .skills-grid{display:flex;flex-direction:column;gap:2rem;margin-top:2.5rem}
+  .skill-category h3{font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;margin-bottom:1rem;color:var(--sage-dark)}
+  .skill-pills{display:flex;flex-wrap:wrap;gap:0.75rem}
+  .pill{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:var(--r48);font-size:0.85rem;font-weight:700;font-family:'Nunito',sans-serif;transition:transform .2s cubic-bezier(.34,1.56,.64,1);cursor:default}
+  .pill:hover{transform:scale(1.1) rotate(-1deg)}
+  .pill-fe{background:var(--rose-light);color:var(--rose-dark);border:1.5px solid var(--rose)}
+  .pill-be{background:var(--lav-light);color:var(--lav-dark);border:1.5px solid var(--lav)}
+  .pill-tools{background:var(--sage-light);color:var(--sage-dark);border:1.5px solid var(--sage)}
+  .pill-icon{font-size:1.1rem}
+
+  .skill-bar-wrap{margin-top:2.5rem}
+  .skill-bar-item{margin-bottom:1.2rem}
+  .skill-bar-label{display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem;font-weight:700;font-family:'Nunito',sans-serif}
+  .skill-bar-track{height:10px;background:rgba(0,0,0,0.08);border-radius:var(--r48);overflow:hidden}
+  .skill-bar-fill{height:100%;border-radius:var(--r48);width:0;transition:width 1.2s cubic-bezier(.34,1.56,.64,1)}
+  .fill-fe{background:linear-gradient(90deg,var(--rose),#D4956B)}
+  .fill-be{background:linear-gradient(90deg,var(--lav),#8B84C8)}
+  .fill-tools{background:linear-gradient(90deg,var(--sage),#6E9E65)}
+
+  /* PROJECTS */
+  #projects{background:var(--lav-light)}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem}
+  .project-card{background:var(--white);border-radius:var(--r24);padding:1.75rem;border:1.5px solid rgba(197,192,216,0.4);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;cursor:pointer}
+  .project-card:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 20px 50px rgba(197,192,216,0.35)}
+  .project-emoji{font-size:2.5rem;margin-bottom:1rem}
+  .project-card h3{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;margin-bottom:0.6rem}
+  .project-card p{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+  .project-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.2rem}
+  .project-tag{padding:4px 12px;border-radius:var(--r48);font-size:0.72rem;font-weight:700;font-family:'Nunito',sans-serif}
+  .tag-rose{background:var(--rose-light);color:var(--rose-dark)}
+  .tag-sage{background:var(--sage-light);color:var(--sage-dark)}
+  .tag-lav{background:var(--lav-light);color:var(--lav-dark)}
+  .project-links{display:flex;gap:0.75rem}
+  .project-link{padding:8px 16px;border-radius:var(--r48);font-size:0.8rem;font-weight:700;font-family:'Nunito',sans-serif;text-decoration:none;transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
+  .link-demo{background:var(--text);color:var(--white)}
+  .link-demo:hover{transform:scale(1.05)}
+  .link-gh{background:transparent;color:var(--text);border:1.5px solid var(--text)}
+  .link-gh:hover{transform:scale(1.05);background:var(--text);color:var(--white)}
+
+  /* CONTACT */
+  #contact{background:var(--rose-light)}
+  .contact-card{background:var(--white);border-radius:var(--r32);padding:3rem;border:1.5px solid rgba(232,197,176,0.4);max-width:600px;margin:2.5rem auto 0;box-shadow:0 8px 40px rgba(232,197,176,0.2)}
+  .form-group{margin-bottom:1.2rem}
+  .form-group label{display:block;font-size:0.8rem;font-weight:700;font-family:'Nunito',sans-serif;color:var(--muted);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase}
+  .form-group input,.form-group textarea{width:100%;padding:12px 16px;border-radius:var(--r16);border:1.5px solid rgba(197,192,216,0.5);background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.9rem;color:var(--text);outline:none;transition:border-color .2s,transform .15s}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--sage);transform:scale(1.01)}
+  .form-group textarea{min-height:120px;resize:vertical}
+  .btn-submit{width:100%;padding:16px;background:var(--text);color:var(--white);border:none;border-radius:var(--r48);font-family:'Nunito',sans-serif;font-weight:900;font-size:1rem;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;margin-top:0.5rem}
+  .btn-submit:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 30px rgba(45,41,38,0.25)}
+  .social-links{display:flex;gap:1rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+  .social-link{padding:10px 20px;border-radius:var(--r48);font-size:0.82rem;font-weight:700;font-family:'Nunito',sans-serif;text-decoration:none;border:1.5px solid;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+  .social-link:hover{transform:scale(1.08) rotate(-1deg)}
+  .sl-gh{background:var(--text);color:var(--white);border-color:var(--text)}
+  .sl-li{background:var(--lav-light);color:var(--lav-dark);border-color:var(--lav)}
+  .sl-ig{background:var(--rose-light);color:var(--rose-dark);border-color:var(--rose)}
+
+  /* FOOTER */
+  footer{background:var(--text);color:var(--white);text-align:center;padding:2.5rem 2rem}
+  footer .footer-logo{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.3rem;margin-bottom:0.5rem}
+  footer .footer-logo span{color:var(--sage)}
+  footer p{font-size:0.82rem;opacity:0.6;margin-bottom:1rem}
+  .footer-icons{display:flex;justify-content:center;gap:1.5rem;font-size:1.5rem;margin-bottom:1rem;opacity:0.7}
+
+  /* SCROLL FADE */
+  .fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.34,1.56,.64,1)}
+  .fade-in.visible{opacity:1;transform:none}
+
+  /* SUCCESS MSG */
+  .success-msg{background:var(--sage-light);color:var(--sage-dark);border:1.5px solid var(--sage);border-radius:var(--r16);padding:14px;text-align:center;font-weight:700;font-family:'Nunito',sans-serif;display:none;margin-top:1rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">beni<span>.dev</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+  <div class="hero-content fade-in">
+    <div class="hero-tag">✨ Open to Work & Collaboration</div>
+    <h1 class="hero-name">
+      Hi, I'm <span class="highlight">Muhamad Beni<br>Perdiansyah</span> 👋
+    </h1>
+    <p class="hero-sub">
+      Web Developer yang passionate membuat pengalaman digital yang indah, fungsional, dan penuh kreativitas.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">🚀 Lihat Proyekku</a>
+      <a href="#contact" class="btn-secondary">💌 Hubungi Saya</a>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE 1 -->
+<div class="wave" style="background:var(--bg)">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:60px">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#FAF0E8"/>
+  </svg>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--rose-light);padding-top:3rem">
+  <div class="container">
+    <p class="section-label">About Me</p>
+    <div class="about-grid">
+      <div class="avatar-wrap fade-in">
+        <div style="position:relative;display:inline-block">
+          <div class="avatar-circle" style="overflow:hidden; padding:0;">
+             <img src="gambar1/fp beni.jpeg" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+          </div>
+          <div class="avatar-badge">💡 Problem Solver</div>
+        </div>
+      </div>
+      <div class="about-text fade-in">
+        <h2>Seorang Developer<br>yang Suka Berkreasi ✨</h2>
+        <p>Halo! Saya Beni, seorang calon web developer yang bersemangat membangun aplikasi modern dan bermanfaat. Saya percaya bahwa kode yang bagus dan desain yang indah bisa mengubah cara orang berinteraksi dengan teknologi.</p>
+        <p>Saat ini sedang mendalami frontend development, backend systems, dan database design — selalu siap belajar hal baru!</p>
+        <div class="fun-facts">
+          <span class="fact-badge">📍 Tangerang, Indonesia</span>
+          <span class="fact-badge">🎓 Fresh Graduate</span>
+          <span class="fact-badge">☕ Coffee Lover</span>
+          <span class="fact-badge">🎮 Gamer di Waktu Luang</span>
+          <span class="fact-badge">📚 Lifelong Learner</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE 2 -->
+<div class="wave" style="background:var(--rose-light)">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:60px">
+    <path d="M0,0 C480,60 960,0 1440,40 L1440,60 L0,60 Z" fill="#EBF2E9"/>
+  </svg>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--sage-light);padding-top:2rem">
+  <div class="container">
+    <p class="section-label">Skills & Tools</p>
+    <h2 class="section-title fade-in">Apa yang Saya Bisa 🛠️</h2>
+    <div class="skills-grid fade-in">
+      <div class="skill-category">
+        <h3>🎨 Frontend</h3>
+        <div class="skill-pills">
+          <div class="pill pill-fe"><span class="pill-icon">📄</span>HTML5</div>
+          <div class="pill pill-fe"><span class="pill-icon">🎨</span>CSS3</div>
+          <div class="pill pill-fe"><span class="pill-icon">⚡</span>JavaScript</div>
+          <div class="pill pill-fe"><span class="pill-icon">⚛️</span>React</div>
+          <div class="pill pill-fe"><span class="pill-icon">🌬️</span>Tailwind CSS</div>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>⚙️ Backend & Database</h3>
+        <div class="skill-pills">
+          <div class="pill pill-be"><span class="pill-icon">🟩</span>Node.js</div>
+          <div class="pill pill-be"><span class="pill-icon">🐘</span>PHP</div>
+          <div class="pill pill-be"><span class="pill-icon">🗄️</span>MySQL</div>
+          <div class="pill pill-be"><span class="pill-icon">🍃</span>MongoDB</div>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>🔧 Tools & Lainnya</h3>
+        <div class="skill-pills">
+          <div class="pill pill-tools"><span class="pill-icon">🐙</span>Git & GitHub</div>
+          <div class="pill pill-tools"><span class="pill-icon">🎨</span>Figma</div>
+          <div class="pill pill-tools"><span class="pill-icon">💻</span>VS Code</div>
+          <div class="pill pill-tools"><span class="pill-icon">🐋</span>Docker</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-bar-wrap fade-in" style="margin-top:3rem">
+      <h3 style="font-family:'Nunito',sans-serif;font-weight:900;margin-bottom:1.5rem;font-size:1.1rem">📊 Level Kemampuan</h3>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>HTML & CSS</span><span>90%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-fe" data-width="90"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>JavaScript</span><span>75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-fe" data-width="75"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>React</span><span>65%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-fe" data-width="65"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Node.js & PHP</span><span>70%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-be" data-width="70"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>MySQL</span><span>72%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-be" data-width="72"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Git & Tools</span><span>80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill fill-tools" data-width="80"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE 3 -->
+<div class="wave" style="background:var(--sage-light)">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:60px">
+    <path d="M0,40 C360,0 1080,60 1440,20 L1440,60 L0,60 Z" fill="#EEECF7"/>
+  </svg>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--lav-light);padding-top:2rem">
+  <div class="container">
+    <p class="section-label">My Work</p>
+    <h2 class="section-title fade-in">Proyek Terbaru 🚀</h2>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-emoji">🛒</div>
+        <h3>TokoKu — E-Commerce App</h3>
+        <p>Aplikasi belanja online dengan fitur keranjang, checkout, dan manajemen produk. Dibangun dengan React dan Node.js.</p>
+        <div class="project-tags">
+          <span class="project-tag tag-rose">React</span>
+          <span class="project-tag tag-lav">Node.js</span>
+          <span class="project-tag tag-sage">MySQL</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link link-demo">Live Demo →</a>
+          <a href="#" class="project-link link-gh">GitHub</a>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-emoji">📝</div>
+        <h3>NoteSpace — App Catatan</h3>
+        <p>Aplikasi catatan harian dengan fitur kategori, pencarian, dan mode gelap. Dibangun dengan vanilla JS dan PHP.</p>
+        <div class="project-tags">
+          <span class="project-tag tag-rose">JavaScript</span>
+          <span class="project-tag tag-lav">PHP</span>
+          <span class="project-tag tag-sage">CSS3</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link link-demo">Live Demo →</a>
+          <a href="#" class="project-link link-gh">GitHub</a>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-emoji">🌦️</div>
+        <h3>WeatherNow — Dashboard Cuaca</h3>
+        <p>Dashboard cuaca real-time menggunakan OpenWeather API dengan tampilan yang bersih dan responsif.</p>
+        <div class="project-tags">
+          <span class="project-tag tag-rose">React</span>
+          <span class="project-tag tag-lav">API</span>
+          <span class="project-tag tag-sage">Tailwind</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link link-demo">Live Demo →</a>
+          <a href="#" class="project-link link-gh">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE 4 -->
+<div class="wave" style="background:var(--lav-light)">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:60px">
+    <path d="M0,20 C600,60 900,0 1440,40 L1440,60 L0,60 Z" fill="#FAF0E8"/>
+  </svg>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--rose-light);padding-top:2rem">
+  <div class="container" style="text-align:center">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title fade-in">Yuk, Ngobrol! 💬</h2>
+    <p style="color:var(--muted);max-width:450px;margin:0 auto 0;font-size:0.95rem">Punya ide proyek seru atau ingin berkolaborasi? Saya selalu terbuka untuk peluang baru!</p>
+    <div class="contact-card fade-in">
+      <div class="form-group">
+        <label>Nama Kamu</label>
+        <input type="text" placeholder="Siapa namamu? 😊" id="f-name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="perdiansyahbeni@gmail.com" id="f-email">
+      </div>
+      <div class="form-group">
+        <label>Pesan</label>
+        <textarea placeholder="Cerita dong, ada apa? 📝" id="f-msg"></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleSubmit()">Kirim Pesan 🚀</button>
+      <div class="success-msg" id="success-msg">🎉 Pesan terkirim! Saya akan segera balas ya~</div>
+    </div>
+   <div class="social-links fade-in">
+    <a href="https://github.com/juniorbenben3-droid" target="_blank" class="social-link sl-gh">
+    🐙 GitHub
+    </a>
+
+    <a href="https://www.linkedin.com/in/muhamad-beni-perdiansyah-95871b2a5/" target="_blank" class="social-link sl-li">
+    💼 LinkedIn
+    </a>
+
+    <a href="https://www.instagram.com/mbnsyh_?igsh=MWJ5MG1zbDFzOG93bA==" target="_blank" class="social-link sl-ig">
+    📷 Instagram
+    </a>
+   </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-icons">💻 ✨ 🚀</div>
+  <div class="footer-logo">beni<span>.dev</span></div>
+  <p>Dibuat dengan ❤️ dan banyak ☕ oleh Muhamad Beni Perdiansyah</p>
+  <p style="opacity:0.4;font-size:0.75rem">© 2025 Muhamad Beni Perdiansyah. All rights reserved.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+// Floating emojis
+const emojis = ['💻','✨','🚀','🌸','⭐','💡','🎨','🔥'];
+const hero = document.getElementById('hero');
+function spawnEmoji(){
+  const el = document.createElement('div');
+  el.className = 'floating-emoji';
+  el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left = Math.random()*100+'%';
+  el.style.bottom = '-50px';
+  const dur = 8 + Math.random()*8;
+  el.style.animationDuration = dur+'s';
+  el.style.animationDelay = '0s';
+  hero.appendChild(el);
+  setTimeout(()=>el.remove(), dur*1000);
+}
+setInterval(spawnEmoji, 1500);
+spawnEmoji(); spawnEmoji(); spawnEmoji();
+
+// Scroll animations
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Skill bars
+      e.target.querySelectorAll('.skill-bar-fill').forEach(b=>{
+        b.style.width = b.dataset.width+'%';
+      });
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+// Also observe skill bars parent
+document.querySelectorAll('.skill-bar-fill').forEach(b=>{
+  const track = b.closest('.skill-bar-wrap');
+  if(track){
+    const barObs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          document.querySelectorAll('.skill-bar-fill').forEach(fill=>{
+            fill.style.width = fill.dataset.width+'%';
+          });
+          barObs.disconnect();
+        }
+      });
+    },{threshold:0.3});
+    barObs.observe(track);
+  }
+});
+
+// Form submit
+
+  emailjs.init("2o_J4hmPN6aOvaX9w"); // ← ganti ini
+
+  function handleSubmit() {
+    const name = document.getElementById('f-name').value;
+    const email = document.getElementById('f-email').value;
+    const msg = document.getElementById('f-msg').value;
+
+    if (!name || !email || !msg) {
+      alert('Isi semua field dulu ya! 😊');
+      return;
+    }
+
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = '⏳ Mengirim...';
+    btn.disabled = true;
+
+    emailjs.send(
+      "service_062005",   // ← ganti ini
+      "template_uk9y1cp",  // ← ganti ini
+      {
+        from_name: name,
+        from_email: email,
+        message: msg
+      }
+    ).then(() => {
+      btn.textContent = '✅ Terkirim!';
+      document.getElementById('success-msg').style.display = 'block';
+      document.getElementById('f-name').value = '';
+      document.getElementById('f-email').value = '';
+      document.getElementById('f-msg').value = '';
+      setTimeout(() => {
+        btn.textContent = 'Kirim Pesan 🚀';
+        btn.disabled = false;
+        document.getElementById('success-msg').style.display = 'none';
+      }, 4000);
+    }).catch((err) => {
+      btn.textContent = 'Kirim Pesan 🚀';
+      btn.disabled = false;
+      alert('Gagal kirim, coba lagi ya! 😅');
+      console.error(err);
+    });
+  }
+
+// Animate hero on load
+window.addEventListener('load',()=>{
+  document.querySelector('.hero-content').classList.add('visible');
+});
+</script>
+</body>
+</html>
